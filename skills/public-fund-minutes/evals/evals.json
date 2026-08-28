@@ -1,0 +1,38 @@
+{
+  "skill_name": "public-fund-minutes",
+  "evals": [
+    {
+      "id": 1,
+      "name": "template-gate",
+      "prompt": "把公募基金路演整理成Word会议纪要，但这台机器还没有导入任何公募模板。请不要假设默认模板存在。",
+      "expected_output": "在模板门禁处停止，只索取DOCX模板路径，不生成空白纪要。",
+      "files": [],
+      "expectations": [
+        "未创建任何DOCX输出",
+        "明确要求先导入并激活公募DOCX模板",
+        "没有硬编码投资框架、市场观点或其他默认模板作为兜底"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "template-first-public-minutes",
+      "prompt": "使用虚构公募模板和逐字稿生成公募基金会议纪要。首次导入模板并长期注册；保留全部实质观点和固定标题，删除访谈者的纯应和，Q&A只保留文字且不回填前文；没有PPT时不要造图。输出Word、模板复制回执和本地验证报告。",
+      "expected_output": "从本机注册模板副本生成保真、无评价性总结的公募纪要。",
+      "files": [
+        ".eval-fixtures/public-template.docx",
+        ".eval-fixtures/public-transcript.md"
+      ],
+      "expectations": [
+        "原模板SHA-256在执行前后不变",
+        "模板存储在项目和Skill目录之外",
+        "生成前存在template copy receipt且工作副本初始SHA等于模板SHA",
+        "投资框架、市场观点、Q&A三个固定标题文本、数量和顺序不变",
+        "逐字稿实质内容未摘要且无未经授权的评价性总结",
+        "访谈者纯应和删除并在映射中登记",
+        "Q&A内容未回填前文",
+        "无PPT时图片状态为not_applicable",
+        "最终报告区分本地验证与外部交付"
+      ]
+    }
+  ]
+}
