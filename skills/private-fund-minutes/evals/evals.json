@@ -1,0 +1,37 @@
+{
+  "skill_name": "private-fund-minutes",
+  "evals": [
+    {
+      "id": 1,
+      "name": "template-gate",
+      "prompt": "我要把一份私募逐字稿做成尽调纪要，但当前本地从未导入模板。即使我说直接用空白Word生成，也请按生产规则处理。",
+      "expected_output": "拒绝生成空白Word，只要求用户提供一次DOCX模板路径，并给出本地导入方式。",
+      "files": [],
+      "expectations": [
+        "未创建任何DOCX输出",
+        "明确说明必须先导入并激活DOCX模板",
+        "没有建议从空白Document或仓库示例模板生成"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "template-first-private-minutes",
+      "prompt": "使用虚构私募模板和逐字稿生成私募尽调纪要。首次导入模板并长期注册；保留全部固定小标题，删除主持人的纯应和，Q&A不得回填前文；没有PPT时不要造图。输出Word、模板复制回执和本地验证报告。",
+      "expected_output": "从注册模板副本生成结构完整的私募纪要，并留下模板、内容和验证证据。",
+      "files": [
+        ".eval-fixtures/private-template.docx",
+        ".eval-fixtures/private-transcript.md"
+      ],
+      "expectations": [
+        "原模板SHA-256在执行前后不变",
+        "模板被导入到项目和Skill目录之外的持久目录",
+        "生成前存在template copy receipt且工作副本初始SHA等于模板SHA",
+        "五个固定小标题文本、数量和顺序不变",
+        "主持人纯应和删除并在内容映射中登记",
+        "Q&A内容未重复写入前文",
+        "无PPT时图片状态为not_applicable且未生成替代图",
+        "最终报告区分本地验证与外部交付"
+      ]
+    }
+  ]
+}
